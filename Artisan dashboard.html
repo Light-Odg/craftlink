@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraftLink Artisan Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --orange: #ee6b0c;
+        --orange-light: #fff3eb;
+        --dark: #0e0e0e;
+        --border: #ececec;
+        --muted: #666;
+        --soft-bg: #f7f7f7;
+        --green: #16a34a;
+        --green-light: #dcfce7;
+        --yellow: #f59e0b;
+        --yellow-light: #fef3c7;
+        --blue: #2563eb;
+        --blue-light: #dbeafe;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--soft-bg);
+        color: #111;
+      }
+
+      .dashboard-shell {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--border);
+        padding: 24px 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 28px;
+      }
+
+      .logo span {
+        color: var(--orange);
+      }
+
+      .sidebar-label {
+        color: #999;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 22px 12px 10px;
+      }
+
+      .nav-item,
+      .current-item {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-decoration: none;
+      }
+
+      .nav-item:hover {
+        background: var(--orange-light);
+        color: var(--orange);
+      }
+
+      .current-item {
+        background: var(--orange-light);
+        color: var(--orange);
+        cursor: default;
+      }
+
+      .nav-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f1f1f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-icon .material-symbols-outlined {
+        font-size: 20px;
+      }
+
+      .current-item .nav-icon,
+      .nav-item:hover .nav-icon {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      .sidebar-card {
+        margin-top: 24px;
+        background: var(--dark);
+        color: white;
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .sidebar-card p {
+        color: #d7d7d7;
+        line-height: 1.6;
+        font-size: 13px;
+        margin: 8px 0 14px;
+      }
+
+      .sidebar-card button,
+      .primary-btn,
+      .outline-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .sidebar-card button,
+      .primary-btn {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      .outline-btn {
+        background: #fff;
+        color: #222;
+        border: 1px solid var(--border);
+      }
+
+      .main {
+        padding: 24px 28px 40px;
+      }
+
+      .topbar {
+        margin-bottom: 22px;
+      }
+
+      .topbar h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 34px;
+      }
+
+      .topbar p {
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      .profile-banner {
+        background: linear-gradient(135deg, #111 0%, #2a170d 48%, #ee6b0c 100%);
+        color: #fff;
+        border-radius: 28px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 26px;
+        margin-bottom: 22px;
+      }
+
+      .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .avatar {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--orange);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .profile-info h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 30px;
+        margin-bottom: 6px;
+      }
+
+      .profile-info p {
+        color: #eee;
+      }
+
+      .status-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+
+      .balance-card {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 22px;
+        padding: 22px;
+      }
+
+      .balance-card small {
+        color: #ddd;
+        font-weight: 700;
+      }
+
+      .balance-card h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 38px;
+        margin: 10px 0;
+      }
+
+      .balance-card p {
+        color: #eee;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.035);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      .card-subtitle {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 5px;
+        line-height: 1.5;
+      }
+
+      .score-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .score-ring {
+        width: 118px;
+        height: 118px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .score-ring::after {
+        content: "";
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        background: white;
+        position: absolute;
+      }
+
+      .score-ring.trust {
+        background: conic-gradient(var(--orange) 0 92%, #f2f2f2 92% 100%);
+      }
+
+      .score-ring.credit {
+        background: conic-gradient(var(--green) 0 76%, #f2f2f2 76% 100%);
+      }
+
+      .score-ring strong {
+        position: relative;
+        z-index: 1;
+        font-size: 28px;
+        font-family: "Syne", sans-serif;
+      }
+
+      .score-details h3 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+
+      .score-details p {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-top: 10px;
+      }
+
+      .badge.orange {
+        background: var(--orange-light);
+        color: var(--orange);
+      }
+
+      .badge.green {
+        background: var(--green-light);
+        color: var(--green);
+      }
+
+      .badge.blue {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      .badge.yellow {
+        background: var(--yellow-light);
+        color: #92400e;
+      }
+
+      .metric-card h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 30px;
+        margin: 8px 0;
+      }
+
+      .metric-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .metric-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .metric-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: var(--orange-light);
+        color: var(--orange);
+        display: grid;
+        place-items: center;
+      }
+
+      .metric-icon .material-symbols-outlined {
+        font-size: 22px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        text-align: left;
+        color: #777;
+        font-size: 12px;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        padding: 15px 10px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .status {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-block;
+      }
+
+      .status.paid,
+      .status.completed {
+        background: var(--green-light);
+        color: var(--green);
+      }
+
+      .status.pending {
+        background: var(--yellow-light);
+        color: #92400e;
+      }
+
+      .status.progress {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      .job-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .job-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .job-card h4 {
+        font-size: 16px;
+        margin-bottom: 7px;
+      }
+
+      .job-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .job-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .small-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        padding: 9px 12px;
+        border-radius: 11px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .small-btn.primary {
+        border-color: var(--orange);
+        background: var(--orange);
+        color: white;
+      }
+
+      .insight-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .insight {
+        padding: 15px;
+        border-radius: 18px;
+        background: #fafafa;
+        border: 1px solid var(--border);
+      }
+
+      .insight strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .insight p {
+        color: var(--muted);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+
+      .loan-box {
+        background: var(--dark);
+        color: white;
+        border-radius: 22px;
+        padding: 22px;
+      }
+
+      .loan-box h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 30px;
+        margin: 10px 0 6px;
+      }
+
+      .loan-box p {
+        color: #ddd;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .loan-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+
+      .loan-mini {
+        background: rgba(255, 255, 255, 0.09);
+        padding: 13px;
+        border-radius: 16px;
+      }
+
+      .loan-mini small {
+        color: #bbb;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .review {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .review:last-child {
+        border-bottom: none;
+      }
+
+      .review-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        gap: 12px;
+      }
+
+      .stars {
+        color: var(--yellow);
+        letter-spacing: 1px;
+      }
+
+      .review p {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .activity {
+        display: grid;
+        gap: 14px;
+      }
+
+      .activity-item {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .activity-dot {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        background: var(--orange-light);
+        color: var(--orange);
+        display: grid;
+        place-items: center;
+      }
+
+      .activity-dot .material-symbols-outlined {
+        font-size: 21px;
+      }
+
+      .activity-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .activity-item p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 1100px) {
+        .dashboard-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          height: auto;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar nav {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 6px;
+        }
+
+        .sidebar-label,
+        .sidebar-card {
+          display: none;
+        }
+
+        .profile-banner,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .main {
+          padding: 18px;
+        }
+
+        .profile-info {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .grid-4,
+        .loan-details {
+          grid-template-columns: 1fr;
+        }
+
+        .score-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .job-card {
+          grid-template-columns: 1fr;
+        }
+
+        .job-actions {
+          flex-wrap: wrap;
+        }
+
+        table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="logo">Craft<span>Link</span></div>
+
+        <div class="sidebar-label">Current Page</div>
+
+        <div class="current-item">
+          <span class="nav-icon">
+            <span class="material-symbols-outlined">space_dashboard</span>
+          </span>
+          Dashboard
+        </div>
+
+        <div class="sidebar-label">Workspace</div>
+
+        <nav>
+          <a href="#profile-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">person</span>
+            </span>
+            My Profile
+          </a>
+
+          <a href="#jobs-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">construction</span>
+            </span>
+            Jobs
+          </a>
+
+          <a href="#messages-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">chat</span>
+            </span>
+            Messages
+          </a>
+
+          <a href="#wallet-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined"
+                >account_balance_wallet</span
+              >
+            </span>
+            Wallet
+          </a>
+
+          <a href="#transactions-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">receipt_long</span>
+            </span>
+            Transactions
+          </a>
+        </nav>
+
+        <div class="sidebar-label">Financial Identity</div>
+
+        <nav>
+          <a href="#trust-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">verified_user</span>
+            </span>
+            Trust Score
+          </a>
+
+          <a href="#credit-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">monitoring</span>
+            </span>
+            Credit Score
+          </a>
+
+          <a href="#loan-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">account_balance</span>
+            </span>
+            Loan Eligibility
+          </a>
+
+          <a href="#reviews-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">star</span>
+            </span>
+            Reviews
+          </a>
+
+          <a href="#settings-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">settings</span>
+            </span>
+            Settings
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <strong>Financial Passport</strong>
+          <p>
+            Share a verified work and transaction profile with customers,
+            cooperatives, lenders, and banks.
+          </p>
+          <button>Generate Report</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar">
+          <h1 id="greeting-title">Good day, Samuel</h1>
+          <p>
+            Manage jobs, money, trust, credit, and customer reputation from one
+            place.
+          </p>
+        </section>
+
+        <section class="profile-banner" id="profile-section">
+          <div class="profile-info">
+            <div class="avatar">S</div>
+
+            <div>
+              <h2>Samuel Adeyemi</h2>
+              <p>Fashion Designer in Lagos, Nigeria</p>
+
+              <div class="status-row">
+                <span class="pill">Verified Identity</span>
+                <span class="pill">Bank Connected</span>
+                <span class="pill">Top Rated Artisan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="balance-card" id="wallet-section">
+            <small>Available Account Balance</small>
+            <h2>₦126,000</h2>
+            <p>
+              Total earnings are ₦840,000 from 48 verified transactions through
+              CraftLink.
+            </p>
+          </div>
+        </section>
+
+        <section class="grid-3">
+          <div class="card" id="trust-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Trust Score</div>
+                <div class="card-subtitle">Customer credibility score</div>
+              </div>
+            </div>
+
+            <div class="score-card">
+              <div class="score-ring trust">
+                <strong>92</strong>
+              </div>
+
+              <div class="score-details">
+                <h3>Excellent</h3>
+                <p>
+                  Based on completed jobs, reviews, response time, disputes, and
+                  verified payments.
+                </p>
+                <span class="badge orange">Strong customer trust</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="credit-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Credit Score</div>
+                <div class="card-subtitle">
+                  Bank and lender credibility score
+                </div>
+              </div>
+            </div>
+
+            <div class="score-card">
+              <div class="score-ring credit">
+                <strong>76</strong>
+              </div>
+
+              <div class="score-details">
+                <h3>Loan Ready</h3>
+                <p>
+                  Based on income consistency, Squad transactions, job volume,
+                  refunds, and cash flow stability.
+                </p>
+                <span class="badge green">Eligible for microloan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <div>
+                <div class="card-title">Wallet Balance</div>
+                <p>Available for withdrawal</p>
+              </div>
+
+              <div class="metric-icon">
+                <span class="material-symbols-outlined">payments</span>
+              </div>
+            </div>
+
+            <h2>₦126,000</h2>
+            <p>Total earnings are ₦840,000 across 48 verified transactions.</p>
+            <span class="badge blue">Powered by Squad API</span>
+          </div>
+        </section>
+
+        <section class="grid-4">
+          <div class="card metric-card">
+            <div class="metric-top">
+              <div class="card-title">Active Jobs</div>
+              <div class="metric-icon">
+                <span class="material-symbols-outlined">work</span>
+              </div>
+            </div>
+
+            <h2>3</h2>
+            <p>Jobs currently in progress.</p>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <div class="card-title">Pending Requests</div>
+              <div class="metric-icon">
+                <span class="material-symbols-outlined">hourglass_top</span>
+              </div>
+            </div>
+
+            <h2>5</h2>
+            <p>New customer requests waiting for reply.</p>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <div class="card-title">Completed Jobs</div>
+              <div class="metric-icon">
+                <span class="material-symbols-outlined">task_alt</span>
+              </div>
+            </div>
+
+            <h2>14</h2>
+            <p>Successfully completed work orders.</p>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <div class="card-title">Rating</div>
+              <div class="metric-icon">
+                <span class="material-symbols-outlined">hotel_class</span>
+              </div>
+            </div>
+
+            <h2>4.8</h2>
+            <p>Average rating from 32 reviews.</p>
+          </div>
+        </section>
+
+        <section class="grid-2" id="jobs-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Jobs</div>
+                <div class="card-subtitle">
+                  Requests and active work from customers
+                </div>
+              </div>
+
+              <button class="outline-btn">View All Jobs</button>
+            </div>
+
+            <div class="job-card">
+              <div>
+                <h4>Bridal Dress Design</h4>
+                <p>
+                  Customer: Amaka Bello. Location: Lekki. Budget: ₦80,000.
+                  Payment: Escrow funded.
+                </p>
+              </div>
+
+              <div class="job-actions">
+                <span class="status progress">In Progress</span>
+                <button class="small-btn primary">Open</button>
+              </div>
+            </div>
+
+            <div class="job-card">
+              <div>
+                <h4>Native Outfit Alteration</h4>
+                <p>
+                  Customer: Chinedu Okafor. Location: Yaba. Budget: ₦35,000.
+                  Payment: Pending.
+                </p>
+              </div>
+
+              <div class="job-actions">
+                <span class="status pending">Awaiting Payment</span>
+                <button class="small-btn">Message</button>
+              </div>
+            </div>
+
+            <div class="job-card">
+              <div>
+                <h4>Corporate Uniform Design</h4>
+                <p>
+                  Customer: Grace Foods Ltd. Location: Ikeja. Budget: ₦150,000.
+                  Payment: Paid.
+                </p>
+              </div>
+
+              <div class="job-actions">
+                <span class="status completed">Completed</span>
+                <button class="small-btn">Review</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="loan-box" id="loan-section">
+            <span class="badge green">Eligible</span>
+
+            <h2>₦100,000 to ₦350,000</h2>
+
+            <p>
+              Estimated loan eligibility range based on verified transaction
+              volume, monthly income pattern, and credit score. This information
+              can be shared with a bank or lender for loan review.
+            </p>
+
+            <div class="loan-details">
+              <div class="loan-mini">
+                <small>Monthly Average</small>
+                <strong>₦210,000</strong>
+              </div>
+
+              <div class="loan-mini">
+                <small>Risk Level</small>
+                <strong>Medium</strong>
+              </div>
+
+              <div class="loan-mini">
+                <small>Income Stability</small>
+                <strong>Good</strong>
+              </div>
+
+              <div class="loan-mini">
+                <small>Repayment Signal</small>
+                <strong>Fair</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card" id="transactions-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Transactions</div>
+                <div class="card-subtitle">
+                  Verified payments and wallet movements
+                </div>
+              </div>
+
+              <button class="outline-btn">View Full Ledger</button>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Job</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>May 12</td>
+                  <td>Amaka Bello</td>
+                  <td>Bridal Dress</td>
+                  <td>₦80,000</td>
+                  <td><span class="status paid">Paid</span></td>
+                </tr>
+
+                <tr>
+                  <td>May 10</td>
+                  <td>Tunde James</td>
+                  <td>Alteration</td>
+                  <td>₦35,000</td>
+                  <td><span class="status pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                  <td>May 08</td>
+                  <td>Sarah Musa</td>
+                  <td>Styling</td>
+                  <td>₦50,000</td>
+                  <td><span class="status paid">Paid</span></td>
+                </tr>
+
+                <tr>
+                  <td>May 04</td>
+                  <td>Grace Foods Ltd</td>
+                  <td>Uniforms</td>
+                  <td>₦150,000</td>
+                  <td><span class="status paid">Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">AI Recommendations</div>
+                <div class="card-subtitle">
+                  Actions that can improve trust and credit profile
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-list">
+              <div class="insight">
+                <strong>Improve response time</strong>
+                <p>
+                  Your average reply time is 5 hours. Replying within 1 hour can
+                  improve your customer trust score.
+                </p>
+              </div>
+
+              <div class="insight">
+                <strong>Maintain steady transactions</strong>
+                <p>
+                  Consistent monthly verified payments can strengthen your
+                  credit profile with banks.
+                </p>
+              </div>
+
+              <div class="insight">
+                <strong>Complete pending payment</strong>
+                <p>
+                  One active job has pending payment. Verified payment improves
+                  both financial history and credit scoring.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card" id="reviews-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Customer Reviews</div>
+                <div class="card-subtitle">
+                  Reviews that influence public trust score
+                </div>
+              </div>
+            </div>
+
+            <div class="review">
+              <div class="review-top">
+                <strong>Amaka Bello</strong>
+                <span class="stars">★★★★★</span>
+              </div>
+              <p>
+                Samuel delivered my dress on time and the finishing was
+                excellent.
+              </p>
+            </div>
+
+            <div class="review">
+              <div class="review-top">
+                <strong>Grace Foods Ltd</strong>
+                <span class="stars">★★★★★</span>
+              </div>
+              <p>
+                The uniforms were clean, professional, and completed before the
+                deadline.
+              </p>
+            </div>
+
+            <div class="review">
+              <div class="review-top">
+                <strong>Tunde James</strong>
+                <span class="stars">★★★★☆</span>
+              </div>
+              <p>Good work overall. Communication could be faster.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Activity</div>
+                <div class="card-subtitle">
+                  Latest updates from jobs, wallet, and scoring
+                </div>
+              </div>
+            </div>
+
+            <div class="activity">
+              <div class="activity-item">
+                <div class="activity-dot">
+                  <span class="material-symbols-outlined">payments</span>
+                </div>
+                <div>
+                  <strong>Payment received</strong>
+                  <p>₦80,000 received from Amaka Bello.</p>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-dot">
+                  <span class="material-symbols-outlined">trending_up</span>
+                </div>
+                <div>
+                  <strong>Trust score increased</strong>
+                  <p>Your trust score moved from 89 to 92.</p>
+                </div>
+              </div>
+
+              <div class="activity-item" id="messages-section">
+                <div class="activity-dot">
+                  <span class="material-symbols-outlined">chat</span>
+                </div>
+                <div>
+                  <strong>New job request</strong>
+                  <p>Chinedu Okafor requested a native outfit alteration.</p>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-dot">
+                  <span class="material-symbols-outlined">analytics</span>
+                </div>
+                <div>
+                  <strong>Credit profile updated</strong>
+                  <p>
+                    Your credit score was recalculated using recent Squad
+                    transactions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="settings-section">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Settings</div>
+              <div class="card-subtitle">
+                Account, profile, notification, and payment preferences will
+                appear here.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const artisan = {
+        firstName: "Samuel",
+      };
+
+      function getGreeting() {
+        const hour = new Date().getHours();
+
+        if (hour < 12) {
+          return "Good morning";
+        }
+
+        if (hour < 17) {
+          return "Good afternoon";
+        }
+
+        return "Good evening";
+      }
+
+      document.getElementById("greeting-title").textContent =
+        `${getGreeting()}, ${artisan.firstName}`;
+    </script>
+  </body>
+</html>

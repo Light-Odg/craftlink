@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraftLink</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- LANDING PAGE -->
+    <div id="page-landing" class="page active">
+      <nav>
+        <div class="logo">Craft<span>Link</span></div>
+
+        <button class="nav-btn" onclick="showPage('page-login')">
+          Sign In
+        </button>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-text">
+          <small class="hero-intro"> Trusted Artisan Marketplace </small>
+
+          <h1>Hire Skilled Workers With Confidence</h1>
+
+          <p>CraftLink helps customers connect with trusted artisans.</p>
+
+          <div class="hero-buttons">
+            <button class="primary-btn" onclick="showPage('page-login')">
+              Get Started
+            </button>
+
+            <button class="secondary-btn">Explore Artisans</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview">
+        <div class="section-title">
+          <h2>Building Trust Through Real Work</h2>
+          <p>Helping artisans grow credibility through verified jobs.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h1>₦2.4M</h1>
+            <p>Total verified transactions.</p>
+          </div>
+
+          <div class="stat-box">
+            <h1>870+</h1>
+            <p>Completed artisan jobs.</p>
+          </div>
+
+          <div class="stat-box">
+            <h1>88%</h1>
+            <p>Successful project completion rate.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="marketplace">
+        <div class="section-title">
+          <h2>Discover Skilled Professionals</h2>
+        </div>
+
+        <div class="artisan-grid">
+          <div class="artisan-card">
+            <div class="artisan-top">
+              <div class="artisan-avatar">E</div>
+
+              <div>
+                <h3>Emeka Okoro</h3>
+                <span>Carpenter • Surulere</span>
+              </div>
+            </div>
+
+            <p>Custom furniture specialist.</p>
+
+            <div class="score-badge">Trust Score: 94</div>
+            <div class="stars">★★★★★</div>
+
+            <br />
+
+            <button class="hire-btn" onclick="showPage('page-login')">
+              Hire
+            </button>
+          </div>
+
+          <div class="artisan-card">
+            <div class="artisan-top">
+              <div class="artisan-avatar">A</div>
+
+              <div>
+                <h3>Aisha Bello</h3>
+                <span>Hair Stylist • Abuja</span>
+              </div>
+            </div>
+
+            <p>Professional bridal styling expert.</p>
+
+            <div class="score-badge">Trust Score: 97</div>
+            <div class="stars">★★★★★</div>
+
+            <br />
+
+            <button class="hire-btn" onclick="showPage('page-login')">
+              Hire
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer>© 2026 CraftLink — Empowering Nigerian Artisans</footer>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="page-login" class="page">
+      <div class="login-page">
+        <div class="login-box">
+          <div class="logo">Craft<span>Link</span></div>
+
+          <h2>Create Account</h2>
+
+          <p class="subtitle"></p>
+
+          <div class="role-tabs">
+            <button class="role-tab active" onclick="setRole('artisan', this)">
+              🔨 Artisan
+            </button>
+
+            <button class="role-tab" onclick="setRole('customer', this)">
+              👤 Customer
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="inp-name" placeholder="Samuel Adeyemi" />
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              id="inp-email"
+              placeholder="example@gmail.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="inp-phone" placeholder="08000000000" />
+          </div>
+
+          <div class="form-group" id="craft-group">
+            <label>Profession</label>
+
+            <select id="inp-craft">
+              <option>Fashion Designer</option>
+              <option>Carpenter</option>
+              <option>Electrician</option>
+              <option>Hair Stylist</option>
+            </select>
+          </div>
+
+          <button class="full-btn" onclick="doLogin()">Enter Dashboard</button>
+
+          <br /><br />
+
+          <a href="#" onclick="showPage('page-landing')"> ← Back Home </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

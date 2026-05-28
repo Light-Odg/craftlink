@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraftLink Customer Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <script src="https://checkout.squadco.com/widget/squad.min.js"></script>
+
+    <style>
+      :root {
+        --orange: #ee6b0c;
+        --orange-light: #fff3eb;
+        --dark: #0e0e0e;
+        --border: #ececec;
+        --muted: #666;
+        --soft-bg: #f7f7f7;
+        --green: #16a34a;
+        --green-light: #dcfce7;
+        --yellow: #f59e0b;
+        --yellow-light: #fef3c7;
+        --blue: #2563eb;
+        --blue-light: #dbeafe;
+        --red: #dc2626;
+        --red-light: #fee2e2;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--soft-bg);
+        color: #111;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+
+      .dashboard-shell {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--border);
+        padding: 24px 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 28px;
+      }
+
+      .logo span {
+        color: var(--orange);
+      }
+
+      .sidebar-label {
+        color: #999;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 22px 12px 10px;
+      }
+
+      .nav-item {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-decoration: none;
+      }
+
+      .nav-item:hover {
+        background: var(--orange-light);
+        color: var(--orange);
+      }
+
+      .nav-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f1f1f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-icon .material-symbols-outlined {
+        font-size: 20px;
+      }
+
+      .nav-item:hover .nav-icon {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      .sidebar-card {
+        margin-top: 24px;
+        background: var(--dark);
+        color: white;
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .sidebar-card p {
+        color: #d7d7d7;
+        line-height: 1.6;
+        font-size: 13px;
+        margin: 8px 0 14px;
+      }
+
+      .sidebar-card button,
+      .primary-btn,
+      .outline-btn,
+      .icon-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .sidebar-card button,
+      .primary-btn {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      .primary-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .outline-btn {
+        background: #fff;
+        color: #222;
+        border: 1px solid var(--border);
+      }
+
+      .main {
+        padding: 24px 28px 40px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .sidebar-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 14px;
+        background: #fff;
+        color: #222;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 998;
+        opacity: 0;
+        transition: opacity 0.25s ease-in-out;
+      }
+
+      .sidebar-overlay.show {
+        display: block;
+        opacity: 1;
+      }
+
+      .topbar h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 34px;
+      }
+
+      .topbar p {
+        color: var(--muted);
+        margin-top: 6px;
+        line-height: 1.6;
+      }
+
+      .topbar-badge {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 230px;
+      }
+
+      .topbar-badge .material-symbols-outlined {
+        color: var(--orange);
+      }
+
+      .search-panel {
+        background: linear-gradient(135deg, #111 0%, #2a170d 48%, #ee6b0c 100%);
+        color: #fff;
+        border-radius: 28px;
+        padding: 28px;
+        margin-bottom: 22px;
+      }
+
+      .search-panel h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 30px;
+        margin-bottom: 8px;
+      }
+
+      .search-panel p {
+        color: #eee;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .search-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr auto;
+        gap: 12px;
+        align-items: end;
+      }
+
+      .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .field input,
+      .field select {
+        width: 100%;
+        border: none;
+        outline: none;
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .search-btn {
+        height: 47px;
+        white-space: nowrap;
+      }
+
+      .quick-categories {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .category-pill {
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.13);
+        color: white;
+        border-radius: 999px;
+        padding: 9px 13px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .card,
+      .artisan-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.035);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      .card-subtitle {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 5px;
+        line-height: 1.5;
+      }
+
+      .artisan-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .artisan-top h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+      }
+
+      .artisan-top p,
+      .artisan-desc {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .artisan-desc {
+        margin-bottom: 14px;
+      }
+
+      .artisan-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .badge.orange {
+        background: var(--orange-light);
+        color: var(--orange);
+      }
+
+      .badge.green {
+        background: var(--green-light);
+        color: var(--green);
+      }
+
+      .badge.blue {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      .badge.yellow {
+        background: var(--yellow-light);
+        color: #92400e;
+      }
+
+      .badge .material-symbols-outlined {
+        font-size: 15px;
+      }
+
+      .request-status {
+        display: none;
+        margin-bottom: 14px;
+        padding: 11px 12px;
+        border-radius: 14px;
+        background: #fafafa;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .request-status.show {
+        display: block;
+      }
+
+      .request-status.accepted {
+        background: var(--green-light);
+        border-color: var(--green-light);
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .artisan-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .artisan-actions.accepted {
+        grid-template-columns: 44px 44px 1fr;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: none;
+        place-items: center;
+        background: #fff;
+        color: #222;
+        border: 1px solid var(--border);
+      }
+
+      .artisan-actions.accepted .icon-btn {
+        display: grid;
+      }
+
+      .icon-btn:hover,
+      .outline-btn:hover {
+        background: var(--orange-light);
+        color: var(--orange);
+        border-color: var(--orange-light);
+      }
+
+      .hire-btn.hide {
+        display: none;
+      }
+
+      .pay-btn {
+        display: none;
+      }
+
+      .artisan-actions.accepted .pay-btn {
+        display: block;
+      }
+
+      .booking-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .booking-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .booking-card h4 {
+        font-size: 16px;
+        margin-bottom: 7px;
+      }
+
+      .booking-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .booking-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .small-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        padding: 9px 12px;
+        border-radius: 11px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .small-btn.primary {
+        border-color: var(--orange);
+        background: var(--orange);
+        color: white;
+      }
+
+      .status {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-block;
+      }
+
+      .status.paid,
+      .status.completed {
+        background: var(--green-light);
+        color: var(--green);
+      }
+
+      .status.pending {
+        background: var(--yellow-light);
+        color: #92400e;
+      }
+
+      .status.progress {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        text-align: left;
+        color: #777;
+        font-size: 12px;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        padding: 15px 10px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .message-list,
+      .review-prompt {
+        display: grid;
+        gap: 12px;
+      }
+
+      .message-item {
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: #fafafa;
+      }
+
+      .message-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--orange-light);
+        color: var(--orange);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+      }
+
+      .message-item h4 {
+        margin-bottom: 4px;
+      }
+
+      .message-item p,
+      .review-box p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .review-box {
+        padding: 15px;
+        border-radius: 18px;
+        background: #fafafa;
+        border: 1px solid var(--border);
+      }
+
+      .review-box strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .stars {
+        color: var(--yellow);
+        letter-spacing: 1px;
+        margin-top: 6px;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9998;
+        padding: 20px;
+      }
+
+      .modal-backdrop.show {
+        display: flex;
+      }
+
+      .payment-modal {
+        width: 100%;
+        max-width: 520px;
+        background: #fff;
+        border-radius: 26px;
+        padding: 24px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+      }
+
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .modal-head h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+      }
+
+      .modal-head p {
+        color: var(--muted);
+        margin-top: 5px;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      .close-btn {
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 12px;
+        background: #f3f3f3;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .payment-summary {
+        background: #fafafa;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      .payment-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .payment-line:last-child {
+        border-bottom: none;
+      }
+
+      .payment-total {
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .modal-note {
+        background: var(--orange-light);
+        color: var(--orange);
+        border-radius: 16px;
+        padding: 13px;
+        line-height: 1.5;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #111;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 14px;
+        z-index: 9999;
+        display: none;
+        font-weight: 700;
+        max-width: 90%;
+        text-align: center;
+      }
+
+      .toast.show {
+        display: block;
+      }
+
+      @media (max-width: 700px) {
+        .dashboard-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 280px;
+          max-width: 90vw;
+          height: 100vh;
+          transform: translateX(-100%);
+          transition: transform 0.25s ease-in-out;
+          z-index: 999;
+          border-right: 1px solid var(--border);
+          border-bottom: none;
+          box-shadow: 1px 0 40px rgba(0, 0, 0, 0.1);
+          background: #fff;
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+
+        .sidebar nav {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .sidebar-toggle {
+          display: grid;
+        }
+
+        .sidebar-label,
+        .sidebar-card {
+          display: block;
+        }
+
+        .topbar {
+          flex-direction: column;
+        }
+
+        .topbar-left {
+          width: 100%;
+        }
+
+        .grid-2,
+        .search-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .main {
+          padding: 18px;
+        }
+
+        .topbar-badge {
+          min-width: 100%;
+        }
+
+        .booking-card {
+          grid-template-columns: 1fr;
+        }
+
+        .booking-actions {
+          justify-content: flex-start;
+        }
+
+        .message-item {
+          grid-template-columns: 42px 1fr;
+        }
+
+        .message-item .small-btn {
+          grid-column: 1 / -1;
+        }
+
+        .modal-actions {
+          grid-template-columns: 1fr;
+        }
+
+        table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="logo">Craft<span>Link</span></div>
+
+        <div class="sidebar-label">Customer</div>
+
+        <nav>
+          <a href="#find-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">search</span>
+            </span>
+            Find Artisans
+          </a>
+
+          <a href="#bookings-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">event_note</span>
+            </span>
+            Bookings
+          </a>
+
+          <a href="#messages-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">chat</span>
+            </span>
+            Messages
+          </a>
+
+          <a href="#transactions-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">receipt_long</span>
+            </span>
+            Payments
+          </a>
+
+          <a href="#reviews-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">rate_review</span>
+            </span>
+            Reviews
+          </a>
+
+          <a href="#settings-section" class="nav-item">
+            <span class="nav-icon">
+              <span class="material-symbols-outlined">settings</span>
+            </span>
+            Settings
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <strong>Safe Service Payments</strong>
+          <p>
+            Pay artisans for jobs through CraftLink. This is not a bank account,
+            savings wallet, or credit product.
+          </p>
+          <button>View Payment Rules</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar">
+          <div class="topbar-left">
+            <button
+              class="sidebar-toggle"
+              onclick="toggleSidebar()"
+              aria-label="Open menu"
+            >
+              <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div>
+              <h1 id="greeting-title">Good day, Daniel</h1>
+              <p>
+                Find verified artisans, send job requests, contact accepted
+                artisans, and complete service payments through CraftLink.
+              </p>
+            </div>
+          </div>
+
+          <div class="topbar-badge">
+            <span class="material-symbols-outlined">verified_user</span>
+            <div>
+              <strong>Verified Customer</strong>
+              <p style="margin: 0; font-size: 13px">Phone and email verified</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="search-panel" id="find-section">
+          <h2>What service do you need?</h2>
+          <p>
+            Search by skill, location, budget, and trust level to find a
+            suitable artisan.
+          </p>
+
+          <div class="search-grid">
+            <div class="field">
+              <label>Search service</label>
+              <input
+                type="text"
+                placeholder="Example: wedding dress, furniture repair"
+              />
+            </div>
+
+            <div class="field">
+              <label>Location</label>
+              <select>
+                <option>Lagos</option>
+                <option>Abuja</option>
+                <option>Port Harcourt</option>
+                <option>Ibadan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Category</label>
+              <select>
+                <option>Fashion Designer</option>
+                <option>Carpenter</option>
+                <option>Electrician</option>
+                <option>Hair Stylist</option>
+                <option>Plumber</option>
+                <option>Mechanic</option>
+              </select>
+            </div>
+
+            <button class="primary-btn search-btn">Search</button>
+          </div>
+
+          <div class="quick-categories">
+            <button class="category-pill">Fashion Designer</button>
+            <button class="category-pill">Carpenter</button>
+            <button class="category-pill">Electrician</button>
+            <button class="category-pill">Hair Stylist</button>
+            <button class="category-pill">Plumber</button>
+            <button class="category-pill">Mechanic</button>
+          </div>
+        </section>
+
+        <section>
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recommended Artisans</div>
+              <div class="card-subtitle">
+                Click Hire to send a demo request. Contact and payment options
+                appear only after acceptance.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div
+              class="artisan-card"
+              data-artisan-id="samuel"
+              data-name="Samuel Adeyemi"
+              data-email="samuel.demo@craftlink.com"
+              data-service="Bridal Dress Design"
+              data-amount="80000"
+              data-fee="2000"
+            >
+              <div class="artisan-top">
+                <div class="avatar">S</div>
+                <div>
+                  <h3>Samuel Adeyemi</h3>
+                  <p>Fashion Designer • Lagos</p>
+                </div>
+              </div>
+
+              <p class="artisan-desc">
+                Bridal wear and custom outfit specialist with strong delivery
+                history.
+              </p>
+
+              <div class="artisan-meta">
+                <span class="badge orange">
+                  <span class="material-symbols-outlined">verified_user</span>
+                  Trust 92
+                </span>
+
+                <span class="badge yellow">
+                  <span class="material-symbols-outlined">star</span>
+                  4.8
+                </span>
+
+                <span class="badge green">14 jobs</span>
+              </div>
+
+              <div class="request-status"></div>
+
+              <div class="artisan-actions">
+                <button class="icon-btn message-btn" title="Message">
+                  <span class="material-symbols-outlined">chat</span>
+                </button>
+
+                <button class="icon-btn call-btn" title="Call">
+                  <span class="material-symbols-outlined">call</span>
+                </button>
+
+                <button class="primary-btn hire-btn">Hire</button>
+
+                <button class="primary-btn pay-btn">Pay</button>
+              </div>
+            </div>
+
+            <div
+              class="artisan-card"
+              data-artisan-id="aisha"
+              data-name="Aisha Bello"
+              data-email="aisha.demo@craftlink.com"
+              data-service="Hair Styling Appointment"
+              data-amount="35000"
+              data-fee="1500"
+            >
+              <div class="artisan-top">
+                <div class="avatar">A</div>
+                <div>
+                  <h3>Aisha Bello</h3>
+                  <p>Hair Stylist • Abuja</p>
+                </div>
+              </div>
+
+              <p class="artisan-desc">
+                Bridal styling, braids, wigs, and professional event styling.
+              </p>
+
+              <div class="artisan-meta">
+                <span class="badge orange">
+                  <span class="material-symbols-outlined">verified_user</span>
+                  Trust 97
+                </span>
+
+                <span class="badge yellow">
+                  <span class="material-symbols-outlined">star</span>
+                  4.9
+                </span>
+
+                <span class="badge green">31 jobs</span>
+              </div>
+
+              <div class="request-status"></div>
+
+              <div class="artisan-actions">
+                <button class="icon-btn message-btn" title="Message">
+                  <span class="material-symbols-outlined">chat</span>
+                </button>
+
+                <button class="icon-btn call-btn" title="Call">
+                  <span class="material-symbols-outlined">call</span>
+                </button>
+
+                <button class="primary-btn hire-btn">Hire</button>
+
+                <button class="primary-btn pay-btn">Pay</button>
+              </div>
+            </div>
+
+            <div
+              class="artisan-card"
+              data-artisan-id="emeka"
+              data-name="Emeka Okoro"
+              data-email="emeka.demo@craftlink.com"
+              data-service="Furniture Repair"
+              data-amount="50000"
+              data-fee="2000"
+            >
+              <div class="artisan-top">
+                <div class="avatar">E</div>
+                <div>
+                  <h3>Emeka Okoro</h3>
+                  <p>Carpenter • Surulere</p>
+                </div>
+              </div>
+
+              <p class="artisan-desc">
+                Custom furniture, repairs, fittings, and office woodwork.
+              </p>
+
+              <div class="artisan-meta">
+                <span class="badge orange">
+                  <span class="material-symbols-outlined">verified_user</span>
+                  Trust 94
+                </span>
+
+                <span class="badge yellow">
+                  <span class="material-symbols-outlined">star</span>
+                  4.7
+                </span>
+
+                <span class="badge green">22 jobs</span>
+              </div>
+
+              <div class="request-status"></div>
+
+              <div class="artisan-actions">
+                <button class="icon-btn message-btn" title="Message">
+                  <span class="material-symbols-outlined">chat</span>
+                </button>
+
+                <button class="icon-btn call-btn" title="Call">
+                  <span class="material-symbols-outlined">call</span>
+                </button>
+
+                <button class="primary-btn hire-btn">Hire</button>
+
+                <button class="primary-btn pay-btn">Pay</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2" id="bookings-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Active Bookings</div>
+                <div class="card-subtitle">
+                  Jobs you have requested or started with artisans.
+                </div>
+              </div>
+
+              <button class="outline-btn">View All</button>
+            </div>
+
+            <div id="booking-list">
+              <div class="booking-card">
+                <div>
+                  <h4>Hair Styling Appointment</h4>
+                  <p>
+                    Artisan: Aisha Bello. Amount: ₦35,000. Payment: Paid.
+                    Appointment: May 18.
+                  </p>
+                </div>
+
+                <div class="booking-actions">
+                  <span class="status paid">Paid</span>
+                  <button class="small-btn">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="messages-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Messages</div>
+                <div class="card-subtitle">
+                  Demo contact area for customer and artisan communication.
+                </div>
+              </div>
+            </div>
+
+            <div class="message-list" id="message-list">
+              <div class="message-item">
+                <div class="message-avatar">A</div>
+                <div>
+                  <h4>Aisha Bello</h4>
+                  <p>Your appointment is confirmed for May 18.</p>
+                </div>
+                <button class="small-btn">Reply</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card" id="transactions-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Payments</div>
+                <div class="card-subtitle">
+                  Service payment history only. No wallet or bank balance shown.
+                </div>
+              </div>
+
+              <button class="outline-btn">View All Payments</button>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Artisan</th>
+                  <th>Service</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="payments-table-body">
+                <tr>
+                  <td>May 08</td>
+                  <td>Aisha Bello</td>
+                  <td>Hair Styling</td>
+                  <td>₦35,000</td>
+                  <td><span class="status paid">Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" id="reviews-section">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Review Completed Jobs</div>
+                <div class="card-subtitle">
+                  Your reviews help improve artisan trust scores.
+                </div>
+              </div>
+            </div>
+
+            <div class="review-prompt">
+              <div class="review-box">
+                <strong>Hair Styling Appointment</strong>
+                <p>
+                  Aisha Bello completed this service. Rate the job and leave
+                  feedback.
+                </p>
+                <div class="stars">★★★★★</div>
+                <br />
+                <button class="primary-btn">Write Review</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="settings-section">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Settings</div>
+              <div class="card-subtitle">
+                Account, profile, notification, and contact preferences will
+                appear here.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="payment-modal-backdrop">
+      <div class="payment-modal">
+        <div class="modal-head">
+          <div>
+            <h2>Confirm Service Payment</h2>
+            <p>
+              This payment is for a CraftLink service transaction. It is not a
+              customer bank account or wallet balance.
+            </p>
+          </div>
+
+          <button class="close-btn" onclick="closePaymentModal()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="payment-summary">
+          <div class="payment-line">
+            <span>Artisan</span>
+            <strong id="modal-artisan-name">Samuel Adeyemi</strong>
+          </div>
+
+          <div class="payment-line">
+            <span>Service</span>
+            <strong id="modal-service-name">Bridal Dress Design</strong>
+          </div>
+
+          <div class="payment-line">
+            <span>Job Amount</span>
+            <strong id="modal-job-amount">₦80,000</strong>
+          </div>
+
+          <div class="payment-line">
+            <span>Platform Fee</span>
+            <strong id="modal-platform-fee">₦2,000</strong>
+          </div>
+
+          <div class="payment-line payment-total">
+            <span>Total</span>
+            <strong id="modal-total-amount">₦82,000</strong>
+          </div>
+        </div>
+
+        <div class="modal-note">
+          Clicking Pay with Squad will open the Squad checkout modal using your
+          public API key.
+        </div>
+
+        <div class="modal-actions">
+          <button class="outline-btn" onclick="closePaymentModal()">
+            Cancel
+          </button>
+
+          <button
+            class="primary-btn"
+            id="squad-pay-btn"
+            onclick="startSquadPayment()"
+          >
+            Pay with Squad
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const SQUAD_PUBLIC_KEY = "pk_b3eca800dbbda668b85e5e451247142369df5122";
+
+      const customer = {
+        id: "customer_001",
+        firstName: "Daniel",
+        fullName: "Daniel Johnson",
+        email: "daniel.demo@craftlink.com",
+      };
+
+      let selectedPayment = null;
+
+      function getGreeting() {
+        const hour = new Date().getHours();
+
+        if (hour < 12) {
+          return "Good morning";
+        }
+
+        if (hour < 17) {
+          return "Good afternoon";
+        }
+
+        return "Good evening";
+      }
+
+      function formatNaira(amount) {
+        return new Intl.NumberFormat("en-NG", {
+          style: "currency",
+          currency: "NGN",
+          maximumFractionDigits: 0,
+        }).format(amount);
+      }
+
+      function generateTransactionRef(artisanId) {
+        const timestamp = Date.now();
+        const randomCode = Math.floor(Math.random() * 1000000);
+        return `CRAFTLINK_${artisanId}_${timestamp}_${randomCode}`;
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3500);
+      }
+
+      document.getElementById("greeting-title").textContent =
+        `${getGreeting()}, ${customer.firstName}`;
+
+      function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("show");
+      }
+
+      function closeSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+      }
+
+      document.querySelectorAll(".artisan-card").forEach((card) => {
+        const hireBtn = card.querySelector(".hire-btn");
+        const payBtn = card.querySelector(".pay-btn");
+        const messageBtn = card.querySelector(".message-btn");
+        const callBtn = card.querySelector(".call-btn");
+
+        hireBtn.addEventListener("click", () => {
+          handleHireRequest(card);
+        });
+
+        payBtn.addEventListener("click", () => {
+          openPaymentModal(card);
+        });
+
+        messageBtn.addEventListener("click", () => {
+          showToast("Demo message action. Message UI will be added later.");
+        });
+
+        callBtn.addEventListener("click", () => {
+          showToast(
+            "Demo call action. Phone call feature will be added later.",
+          );
+        });
+      });
+
+      function handleHireRequest(card) {
+        const hireBtn = card.querySelector(".hire-btn");
+        const statusBox = card.querySelector(".request-status");
+        const artisanName = card.dataset.name;
+
+        hireBtn.disabled = true;
+        hireBtn.textContent = "Sending request...";
+
+        statusBox.className = "request-status show";
+        statusBox.textContent = `Sending your job request to ${artisanName}. Please wait...`;
+
+        setTimeout(() => {
+          statusBox.textContent = `${artisanName} is reviewing your request. Demo acceptance in progress...`;
+        }, 2200);
+
+        setTimeout(() => {
+          const actions = card.querySelector(".artisan-actions");
+
+          statusBox.className = "request-status show accepted";
+          statusBox.textContent = `${artisanName} accepted your request. You can now message, call, or make service payment.`;
+
+          hireBtn.classList.add("hide");
+          actions.classList.add("accepted");
+
+          addBooking(card, "Accepted");
+          addMessage(card);
+
+          showToast(`${artisanName} accepted your job request`);
+        }, 5000);
+      }
+
+      function addBooking(card, statusText) {
+        const bookingList = document.getElementById("booking-list");
+        const artisanName = card.dataset.name;
+        const service = card.dataset.service;
+        const amount = Number(card.dataset.amount);
+
+        const booking = document.createElement("div");
+        booking.className = "booking-card";
+        booking.dataset.bookingArtisan = artisanName;
+        booking.dataset.bookingService = service;
+
+        booking.innerHTML = `
+          <div>
+            <h4>${service}</h4>
+            <p>
+              Artisan: ${artisanName}. Amount: ${formatNaira(amount)}.
+              Payment: Pending. Status: ${statusText}.
+            </p>
+          </div>
+
+          <div class="booking-actions">
+            <span class="status pending">Payment Pending</span>
+            <button class="small-btn">Message</button>
+          </div>
+        `;
+
+        bookingList.prepend(booking);
+      }
+
+      function addMessage(card) {
+        const messageList = document.getElementById("message-list");
+        const artisanName = card.dataset.name;
+        const firstLetter = artisanName.charAt(0);
+
+        const message = document.createElement("div");
+        message.className = "message-item";
+
+        message.innerHTML = `
+          <div class="message-avatar">${firstLetter}</div>
+          <div>
+            <h4>${artisanName}</h4>
+            <p>Your request has been accepted. You can now negotiate service details.</p>
+          </div>
+          <button class="small-btn">Reply</button>
+        `;
+
+        messageList.prepend(message);
+      }
+
+      function openPaymentModal(card) {
+        const artisanId = card.dataset.artisanId;
+        const artisanName = card.dataset.name;
+        const artisanEmail = card.dataset.email;
+        const serviceName = card.dataset.service;
+        const amount = Number(card.dataset.amount);
+        const platformFee = Number(card.dataset.fee);
+        const totalAmount = amount + platformFee;
+
+        selectedPayment = {
+          artisanId,
+          artisanName,
+          artisanEmail,
+          serviceName,
+          amount,
+          platformFee,
+          totalAmount,
+          transactionRef: generateTransactionRef(artisanId),
+        };
+
+        document.getElementById("modal-artisan-name").textContent = artisanName;
+        document.getElementById("modal-service-name").textContent = serviceName;
+        document.getElementById("modal-job-amount").textContent =
+          formatNaira(amount);
+        document.getElementById("modal-platform-fee").textContent =
+          formatNaira(platformFee);
+        document.getElementById("modal-total-amount").textContent =
+          formatNaira(totalAmount);
+
+        document.getElementById("payment-modal-backdrop").classList.add("show");
+      }
+
+      function closePaymentModal() {
+        document
+          .getElementById("payment-modal-backdrop")
+          .classList.remove("show");
+      }
+
+      function startSquadPayment() {
+        if (!selectedPayment) {
+          showToast("No payment selected");
+          return;
+        }
+
+        if (typeof squad === "undefined") {
+          showToast(
+            "Squad checkout script did not load. Check your internet connection.",
+          );
+          return;
+        }
+
+        const squadPayBtn = document.getElementById("squad-pay-btn");
+
+        squadPayBtn.disabled = true;
+        squadPayBtn.textContent = "Opening Squad...";
+
+        const squadInstance = new squad({
+          key: SQUAD_PUBLIC_KEY,
+          email: customer.email,
+          amount: selectedPayment.totalAmount * 100,
+          currency_code: "NGN",
+          transaction_ref: selectedPayment.transactionRef,
+          customer_name: customer.fullName,
+          metadata: {
+            platform: "CraftLink",
+            customerId: customer.id,
+            artisanId: selectedPayment.artisanId,
+            artisanName: selectedPayment.artisanName,
+            serviceName: selectedPayment.serviceName,
+            jobAmount: selectedPayment.amount,
+            platformFee: selectedPayment.platformFee,
+          },
+
+          onLoad: function () {
+            showToast("Squad checkout loaded");
+          },
+
+          onClose: function () {
+            squadPayBtn.disabled = false;
+            squadPayBtn.textContent = "Pay with Squad";
+            showToast("Payment cancelled");
+          },
+
+          onSuccess: function () {
+            squadPayBtn.disabled = false;
+            squadPayBtn.textContent = "Pay with Squad";
+
+            markPaymentSuccessful(selectedPayment);
+          },
+        });
+
+        squadInstance.setup();
+        squadInstance.open();
+      }
+
+      function markPaymentSuccessful(payment) {
+        closePaymentModal();
+
+        updatePaymentTable(payment);
+        updateBookingStatus(payment);
+
+        showToast(
+          `Payment successful for ${payment.serviceName}. Transaction recorded.`,
+        );
+
+        selectedPayment = null;
+      }
+
+      function updatePaymentTable(payment) {
+        const tableBody = document.getElementById("payments-table-body");
+        const today = new Date().toLocaleDateString("en-NG", {
+          month: "short",
+          day: "numeric",
+        });
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${today}</td>
+          <td>${payment.artisanName}</td>
+          <td>${payment.serviceName}</td>
+          <td>${formatNaira(payment.amount)}</td>
+          <td><span class="status paid">Paid</span></td>
+        `;
+
+        tableBody.prepend(row);
+      }
+
+      function updateBookingStatus(payment) {
+        const bookings = document.querySelectorAll(".booking-card");
+
+        bookings.forEach((booking) => {
+          const artisanMatches =
+            booking.dataset.bookingArtisan === payment.artisanName;
+          const serviceMatches =
+            booking.dataset.bookingService === payment.serviceName;
+
+          if (artisanMatches && serviceMatches) {
+            const status = booking.querySelector(".status");
+            const paragraph = booking.querySelector("p");
+
+            status.className = "status paid";
+            status.textContent = "Paid";
+
+            paragraph.textContent = `Artisan: ${payment.artisanName}. Amount: ${formatNaira(payment.amount)}. Payment: Paid. Status: Confirmed.`;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
